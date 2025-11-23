@@ -3,6 +3,7 @@ import { GraphQLSchema } from 'graphql';
 import { queryType } from './query.js';
 import { postType } from './types/post.js';
 import { memberTypeType } from './types/memberType.js';
+import { profileType } from './types/profile.js';
 
 export const gqlResponseSchema = Type.Partial(
   Type.Object({
@@ -25,5 +26,5 @@ export const createGqlResponseSchema = {
 
 export const schema: GraphQLSchema = new GraphQLSchema({
   query: queryType,
-  types: [postType, memberTypeType],
+  types: [postType, memberTypeType, profileType],
 });
