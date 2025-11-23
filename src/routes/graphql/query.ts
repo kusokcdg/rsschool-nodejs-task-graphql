@@ -1,6 +1,7 @@
 import { GraphQLList, GraphQLObjectType } from 'graphql';
 import { GraphQLContext } from './context.js';
 import { postType } from './types/post.js';
+import { memberTypeType } from './types/memberType.js';
 
 export const queryType = new GraphQLObjectType<unknown, GraphQLContext>({
   name: 'Query',
@@ -9,6 +10,12 @@ export const queryType = new GraphQLObjectType<unknown, GraphQLContext>({
       type: new GraphQLList(postType),
       resolve: (_source, _args, ctx) => {
         return ctx.prisma.post.findMany();
+      },
+    },
+    memberTypes: {
+      type: new GraphQLList(memberTypeType),
+      resolve: (_source, _args, ctx) => {
+        return ctx.prisma.memberType.findMany();
       },
     },
   }),
